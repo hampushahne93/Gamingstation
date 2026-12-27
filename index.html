@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wolt’s gamingstuga</title>
-<meta name="claude:search" content="En startsida på svenska där man väljer spel. Fyra stora klickbara bilder leder till Plump, Mästarklubben, Lagerspelet och Multiskolan. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
+<meta name="claude:search" content="En startsida på svenska där man väljer spel. Fem stora klickbara bilder leder till Plump, Chicago, Mästarklubben, Lagerspelet och Multiskolan. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
 <meta name="description" content="Kom in i värmen och välj ett spel.">
 <meta name="theme-color" content="#10201a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c4a36'/%3E%3Cpath d='M16 6l11 9.5h-3V26H8V15.500H5z' fill='%23f6c777'/%3E%3Crect x='13' y='17' width='6' height='9' fill='%231c4a36'/%3E%3C/svg%3E">
@@ -37,7 +37,8 @@ h1{font-size:clamp(44px,7vw,92px);font-weight:700;line-height:.95;letter-spacing
 </header>
 
 <style>
-main{position:relative;margin-top:-52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+main{position:relative;margin-top:-52px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.spel{grid-column:span 2}.spel:nth-child(-n+2){grid-column:span 3}
 .spel{position:relative;display:flex;flex-direction:column;background:#173026;border-radius:22px;overflow:hidden;color:var(--paper);text-decoration:none;isolation:isolate;box-shadow:0 0 0 1px rgb(251 243 228/.12),0 24px 48px -20px rgb(0 0 0/.7);transition:box-shadow .25s}
 .bild{position:relative;aspect-ratio:16/9;overflow:hidden}
 .bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -56,7 +57,9 @@ h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spac
 .startar::before{content:"";width:40px;height:40px;border-radius:50%;border:4px solid rgb(246 199 119/.25);border-top-color:var(--lamp);animation:snurr .9s linear infinite}
 @keyframes snurr{to{transform:rotate(1turn)}}
 .laddar .startar{display:grid}
-@media(max-width:760px){.rum{min-height:min(56svh,460px)}.rum>img{object-position:62% 30%}.rum::after{background:linear-gradient(0deg,var(--pine) 0,rgb(16 32 26/.72) 40%,rgb(16 32 26/.25) 100%)}.rum .bredd{padding-block:120px 70px}main{grid-template-columns:minmax(0,1fr);margin-top:-40px}.spel{border-radius:18px}.knapp{width:52px;height:52px}.text p{font-size:16px}}
+@media(min-width:1041px){.spel:nth-child(n+3) .knapp{width:50px;height:50px}.spel:nth-child(n+3) h2{font-size:30px}}
+@media(max-width:1040px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.spel,.spel:nth-child(-n+2){grid-column:auto}.spel:last-child{grid-column:1/-1}.spel:last-child .bild{aspect-ratio:21/9}}
+@media(max-width:760px){.spel:last-child .bild{aspect-ratio:16/9}.rum{min-height:min(56svh,460px)}.rum>img{object-position:62% 30%}.rum::after{background:linear-gradient(0deg,var(--pine) 0,rgb(16 32 26/.72) 40%,rgb(16 32 26/.25) 100%)}.rum .bredd{padding-block:120px 70px}main{grid-template-columns:minmax(0,1fr);margin-top:-40px}.spel{border-radius:18px}.knapp{width:52px;height:52px}.text p{font-size:16px}}
 </style>
 <main class="bredd">
   <a class="spel" href="https://plump-qcuf.onrender.com" data-vack>
@@ -64,14 +67,19 @@ h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spac
     <div class="text"><div><h2>Plump</h2><p>Bjud rätt antal stick, annars plumpar du.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Plump…</span>
   </a>
+  <a class="spel" href="https://chicagokortspel.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/chicago.jpg" alt="Fyra spelare runt ett kortbord i ett ombonat rum" width="1280" height="720"></div>
+    <div class="text"><div><h2>Chicago</h2><p>Byt till bästa handen och våga ropa Chicago.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Chicago…</span>
+  </a>
   <a class="spel" href="https://masterklubben.onrender.com" data-vack>
     <div class="bild"><img src="bilder/mastarklubben.jpg" alt="Spelarkort med fotbollsspelare" width="1280" height="720"></div>
-    <div class="text"><div><h2>Mästarklubben</h2><p>Drafta ditt lag, träna spelarna och vinn ligan.</p><p class="vilka">Upp till sex managers, bottar fyller på</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h2>Mästarklubben</h2><p>Drafta ditt lag, träna spelarna och vinn ligan.</p><p class="vilka">Upp till sex managers och bottar</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Mästarklubben…</span>
   </a>
   <a class="spel" href="https://lagerspel.onrender.com">
     <div class="bild"><img src="bilder/lagerspelet.jpg" alt="Plocktruck med vagn i en lagerhall" width="1280" height="720"></div>
-    <div class="text"><div><h2>Lagerspelet</h2><p>Kör plocktruck, plocka rundan och lämna av rätt.</p><p class="vilka">En spelare, dator eller mobil i liggande läge</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h2>Lagerspelet</h2><p>Kör plocktruck, plocka rundan och lämna av rätt.</p><p class="vilka">En spelare, dator eller liggande mobil</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Lagerspelet…</span>
   </a>
   <a class="spel" href="https://multiskolan.onrender.com">
@@ -88,7 +96,7 @@ footer p{max-width:62ch}footer b{color:var(--paper)}
 </style>
 <footer class="bredd">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2.500"/></svg>
-  <p><b>Laddar det länge?</b> Har ingen spelat på en stund behöver Plump och Mästarklubben vakna först. Det tar några sekunder, ibland upp till en minut.</p>
+  <p><b>Laddar det länge?</b> Har ingen spelat på en stund behöver Plump, Chicago och Mästarklubben vakna först. Det tar några sekunder, ibland upp till en minut.</p>
 </footer>
 <script>{
   const alla=document.querySelectorAll('.spel');
