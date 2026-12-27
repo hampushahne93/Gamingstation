@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wolt’s gamingstuga</title>
-<meta name="claude:search" content="En startsida på svenska där man väljer spel. Nio klickbara bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Mästarklubben, Volt!, Lagerspelet och Multiskolan. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
+<meta name="claude:search" content="En startsida på svenska där man väljer spel. Klickbara bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Sänka skepp, Mästarklubben, Volt!, Lagerspelet och Multiskolan. Yatzy, Bridge, Es-makker whist och Minigolf är på väg. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
 <meta name="description" content="Kom in i värmen och välj ett spel.">
 <meta name="theme-color" content="#10201a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c4a36'/%3E%3Cpath d='M16 6l11 9.5h-3V26H8V15.500H5z' fill='%23f6c777'/%3E%3Crect x='13' y='17' width='6' height='9' fill='%231c4a36'/%3E%3C/svg%3E">
@@ -38,7 +38,7 @@ h1{font-size:clamp(44px,7vw,92px);font-weight:700;line-height:.95;letter-spacing
 
 <style>
 main{position:relative;margin-top:-52px;display:grid;gap:clamp(14px,1.8vw,26px)}
-section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+section{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
 .spel{position:relative;display:flex;flex-direction:column;background:#173026;border-radius:22px;overflow:hidden;color:var(--paper);text-decoration:none;isolation:isolate;box-shadow:0 0 0 1px rgb(251 243 228/.12),0 24px 48px -20px rgb(0 0 0/.7);transition:box-shadow .25s}
 .bild{position:relative;aspect-ratio:16/9;overflow:hidden}
 .bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -46,6 +46,11 @@ section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14p
 .spel:hover{box-shadow:0 0 0 2px var(--lamp),0 28px 60px -18px rgb(246 199 119/.3)}
 .spel:hover .bild img{transform:scale(1.045)}
 .spel:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+.spel{grid-column:span 2}
+@media(min-width:1101px){.spel:nth-child(-n+2){grid-column:span 3}}
+.snart{cursor:default}.snart .text{align-items:flex-start}.snart .bild img{filter:brightness(.55) saturate(.8)}.snart .knapp{display:none}
+.snart:hover{box-shadow:0 0 0 1px rgb(251 243 228/.12),0 24px 48px -20px rgb(0 0 0/.7)}.snart:hover .bild img{transform:none}
+.marke{position:absolute;z-index:1;left:18px;top:18px;background:var(--paper);color:#1b140a;font-weight:600;font-size:15px;line-height:1;padding:9px 13px;border-radius:99px}
 .text{flex:1;display:flex;align-items:center;gap:18px;padding:4px clamp(18px,2vw,28px) clamp(18px,2vw,26px)}
 .text>div{flex:1}
 h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
@@ -58,7 +63,7 @@ h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spac
 @keyframes snurr{to{transform:rotate(1turn)}}
 .laddar .startar{display:grid}
 @media(min-width:1101px){h2{font-size:31px}.text p{font-size:16px}.text .vilka{font-size:15px}.knapp{width:50px;height:50px}}
-@media(min-width:761px) and (max-width:1100px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.spel:last-child:nth-child(odd){grid-column:1/-1}.spel:last-child:nth-child(odd) .bild{aspect-ratio:21/9}}
+@media(max-width:1100px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.spel{grid-column:auto}}
 @media(max-width:760px){.rum{min-height:min(56svh,460px)}.rum>img{object-position:62% 30%}.rum::after{background:linear-gradient(0deg,var(--pine) 0,rgb(16 32 26/.72) 40%,rgb(16 32 26/.25) 100%)}.rum .bredd{padding-block:120px 70px}main{margin-top:-40px}section{grid-template-columns:minmax(0,1fr)}.spel{border-radius:18px}.knapp{width:52px;height:52px}.text p{font-size:16px}}
 </style>
 <main class="bredd">
@@ -88,6 +93,11 @@ h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spac
     <div class="text"><div><h2>Schack</h2><p>Tänk ut nästa drag och sätt motståndaren i matt.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Schack…</span>
   </a>
+  <a class="spel" href="https://sankaskepp.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/sankaskepp.jpg" alt="Två spelplaner med krigsskepp på ett bord" width="1280" height="720"></div>
+    <div class="text"><div><h2>Sänka skepp</h2><p>Göm din flotta och hitta motståndarens först.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Sänka skepp…</span>
+  </a>
   <a class="spel" href="https://masterklubben.onrender.com" data-vack>
     <div class="bild"><img src="bilder/mastarklubben.jpg" alt="Spelarkort med fotbollsspelare" width="1280" height="720"></div>
     <div class="text"><div><h2>Mästarklubben</h2><p>Drafta ditt lag, träna spelarna och vinn ligan.</p><p class="vilka">Upp till sex managers och bottar</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
@@ -108,6 +118,26 @@ h2{font-size:clamp(27px,2.7vw,38px);font-weight:700;line-height:1.05;letter-spac
     <div class="text"><div><h2>Multiskolan</h2><p>Skapa en gubbe, träna bokstäver och jaga ägg.</p><p class="vilka">För barn, funkar på platta</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Multiskolan…</span>
   </a>
+  <a class="spel snart" data-url="https://yatzy-59fi.onrender.com">
+    <div class="bild"><img src="bilder/snart1.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
+    <div class="text"><div><h2>Yatzy</h2><p>Slå fem tärningar och fyll protokollet.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Yatzy…</span>
+  </a>
+  <a class="spel snart" data-url="https://bridge-mx9c.onrender.com">
+    <div class="bild"><img src="bilder/snart2.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
+    <div class="text"><div><h2>Bridge</h2><p>Bjud med din partner och spela hem kontraktet.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Bridge…</span>
+  </a>
+  <a class="spel snart" data-url="https://es-makker-whist.onrender.com">
+    <div class="bild"><img src="bilder/snart3.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
+    <div class="text"><div><h2>Es-makker whist</h2><p>Ropa ett ess och hitta din hemliga makker.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Es-makker whist…</span>
+  </a>
+  <a class="spel snart" data-url="https://minigolf-obee.onrender.com">
+    <div class="bild"><img src="bilder/snart4.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
+    <div class="text"><div><h2>Minigolf</h2><p>Putta bollen i hål på så få slag som möjligt.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Minigolf…</span>
+  </a>
 </section>
 </main>
 
@@ -118,14 +148,28 @@ footer p{max-width:62ch}footer b{color:var(--paper)}
 </style>
 <footer class="bredd">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2.500"/></svg>
-  <p><b>Laddar det länge?</b> Har ingen spelat på en stund behöver kortspelen, Schack och Mästarklubben vakna först. Det tar några sekunder, ibland upp till en minut.</p>
+  <p><b>Laddar det länge?</b> Har ingen spelat på en stund behöver många av spelen vakna först. Det tar några sekunder, ibland upp till en minut.</p>
 </footer>
 <script>{
   const alla=document.querySelectorAll('.spel');
-  // Väck spelservrarna direkt, så hinner de starta medan man väljer
-  document.querySelectorAll('[data-vack]').forEach(a=>{try{fetch(a.href,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(e){}});
+  // Väck bara det spel någon pekar på, så att de andra får sova
+  document.querySelectorAll('[data-vack]').forEach(a=>{
+    const vack=()=>{try{fetch(a.href,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(e){}};
+    for(const h of ['pointerenter','focus'])a.addEventListener(h,vack,{once:true});
+  });
+  // Spel på väg: när spelets egen bild finns på nätet är spelet uppe, och kortet öppnas
+  document.querySelectorAll('.snart').forEach(a=>{
+    let kvar=5;
+    const kolla=()=>{
+      const b=new Image();
+      b.onload=()=>{if(b.naturalWidth<600)return;a.querySelector('img').src=b.src;a.querySelector('.marke').remove();a.classList.remove('snart');a.href=a.dataset.url};
+      b.onerror=()=>{if(--kvar)setTimeout(kolla,15000)};
+      b.src=a.dataset.url+'/assets/dela.jpg';
+    };
+    kolla();
+  });
   const inbaddad=self!==top;
-  alla.forEach(a=>a.addEventListener('click',e=>{if(!(inbaddad||e.ctrlKey||e.metaKey||e.shiftKey))a.classList.add('laddar')}));
+  alla.forEach(a=>a.addEventListener('click',e=>{if(!(!a.href||inbaddad||e.ctrlKey||e.metaKey||e.shiftKey))a.classList.add('laddar')}));
   addEventListener('pageshow',()=>alla.forEach(a=>a.classList.remove('laddar')));
 }</script>
 </body>
