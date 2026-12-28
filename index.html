@@ -46,7 +46,7 @@ section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-row
 .spel:hover{box-shadow:0 0 0 2px var(--lamp),0 28px 60px -18px rgb(246 199 119/.3)}
 .spel:hover .bild img{transform:scale(1.045)}
 .spel:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
-.snart{cursor:default}.snart .text{align-items:flex-start}.snart .bild img{filter:brightness(.55) saturate(.8)}.snart .knapp{display:none}
+.snart{cursor:default}.snart .text{align-items:flex-start}.snart .bild img{filter:brightness(.55) saturate(.8)}.smygtitt .bild img{filter:none}.snart .knapp{display:none}
 .snart:hover{box-shadow:0 0 0 1px rgb(251 243 228/.12),0 24px 48px -20px rgb(0 0 0/.7)}.snart:hover .bild img{transform:none}
 .marke{position:absolute;z-index:1;left:12px;top:12px;background:var(--paper);color:#1b140a;font-weight:600;font-size:14px;line-height:1;padding:8px 11px;border-radius:99px}
 .text{flex:1;display:flex;align-items:flex-start;gap:18px;padding:2px clamp(12px,1.3vw,22px) clamp(14px,1.4vw,22px)}
@@ -166,8 +166,8 @@ h2{font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;letter-spa
     <div class="text"><div><h2>Kubb</h2><p>Fäll motståndarens kubbar och ta kungen sist.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Kubb…</span>
   </a>
-  <a class="spel snart" data-url="https://zonzpvp.onrender.com">
-    <div class="bild"><img src="bilder/snart10.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
+  <a class="spel snart smygtitt" data-url="https://zonzpvp.onrender.com">
+    <div class="bild"><img src="bilder/zonzpvp.jpg" alt="Spelaren siktar med ett gevär mot en motståndare på en lastgård" width="960" height="720"><span class="marke">Kommer snart</span></div>
     <div class="text"><div><h2>ZonZ PvP</h2><p>Skjutspel online där du möter andra spelare.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar ZonZ PvP…</span>
   </a>
