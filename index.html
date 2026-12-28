@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wolt’s gamingstuga</title>
-<meta name="claude:search" content="En startsida på svenska där man väljer spel. Klickbara bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Sänka skepp, Mästarklubben, Volt!, Lagerspelet, Multiskolan, Yatzy, Bridge, Es-makker whist, Minigolf, Dress me up, Othello och Dart. Golf Tour, Cornhole, Kubb och ZonZ PvP är på väg. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
+<meta name="claude:search" content="En startsida på svenska där man väljer spel. Spelen är grupperade i kortspel, brädspel, sport och action, med knappar som filtrerar. Bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Sänka skepp, Mästarklubben, Volt!, Lagerspelet, Multiskolan, Yatzy, Bridge, Es-makker whist, Minigolf, Dress me up, Othello, Dart och Beanbag. Golf Tour, Kubb och ZonZ PvP är på väg. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
 <meta name="description" content="Kom in i värmen och välj ett spel.">
 <meta name="theme-color" content="#10201a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c4a36'/%3E%3Cpath d='M16 6l11 9.5h-3V26H8V15.500H5z' fill='%23f6c777'/%3E%3Crect x='13' y='17' width='6' height='9' fill='%231c4a36'/%3E%3C/svg%3E">
@@ -37,8 +37,17 @@ h1{font-size:clamp(42px,5.4vw,72px);font-weight:700;line-height:.95;letter-spaci
 </header>
 
 <style>
-main{position:relative;margin-top:-52px;display:grid;gap:clamp(14px,1.8vw,26px)}
-section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(12px,1.4vw,22px)}
+nav{position:sticky;top:0;z-index:5;margin-top:-58px;pointer-events:none}
+.val{pointer-events:auto;display:flex;gap:6px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-left:-6px;padding:6px;border-radius:99px;background:rgb(16 32 26/.86);backdrop-filter:blur(12px)}
+.val::-webkit-scrollbar{display:none}
+.val button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--paper);font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}
+.val button:hover{background:rgb(251 243 228/.12)}
+.val button[aria-pressed=true]{background:var(--lamp);color:#1b140a}
+.val button:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}
+main{padding-top:22px;display:grid;gap:clamp(32px,3.6vw,52px)}
+section[hidden]{display:none}
+h2{font-size:clamp(24px,2.3vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
+.rad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(12px,1.4vw,22px)}
 .spel{position:relative;display:flex;flex-direction:column;background:#173026;border-radius:22px;overflow:hidden;color:var(--paper);text-decoration:none;isolation:isolate;box-shadow:0 0 0 1px rgb(251 243 228/.12),0 24px 48px -20px rgb(0 0 0/.7);transition:box-shadow .25s}
 .bild{position:relative;aspect-ratio:4/3;overflow:hidden}
 .bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -51,7 +60,7 @@ section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-row
 .marke{position:absolute;z-index:1;left:12px;top:12px;background:var(--paper);color:#1b140a;font-weight:600;font-size:14px;line-height:1;padding:8px 11px;border-radius:99px}
 .text{flex:1;display:flex;align-items:flex-start;gap:18px;padding:2px clamp(12px,1.3vw,22px) clamp(14px,1.4vw,22px)}
 .text>div{flex:1}
-h2{font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
+h3{margin:0;font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
 .text p{margin-top:6px;font-size:clamp(14px,1.12vw,17px);line-height:1.35}
 .text .vilka{color:var(--soft);font-size:14px;margin-top:6px}
 .knapp{position:absolute;right:12px;top:12px;opacity:0;transition:opacity .2s;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--lamp);color:#1b140a}
@@ -62,115 +71,140 @@ h2{font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;letter-spa
 @keyframes snurr{to{transform:rotate(1turn)}}
 .laddar .startar{display:grid}
 @media(min-width:761px) and (max-width:920px){.text p{display:none}.spel{border-radius:16px}.marke{font-size:13px;left:8px;top:8px;padding:7px 9px}}
-@media(max-width:760px){.rum{min-height:300px}.rum>img{object-position:62% 30%}.rum::after{background:linear-gradient(0deg,var(--pine) 0,rgb(16 32 26/.72) 40%,rgb(16 32 26/.25) 100%)}.rum .bredd{padding-block:64px 60px}main{margin-top:-40px}section{grid-template-columns:repeat(2,minmax(0,1fr))}.spel{border-radius:18px}h2{font-size:21px}.text .vilka{display:none}}
+@media(max-width:760px){.rum{min-height:300px}.rum>img{object-position:62% 30%}.rum::after{background:linear-gradient(0deg,var(--pine) 0,rgb(16 32 26/.72) 40%,rgb(16 32 26/.25) 100%)}.rum .bredd{padding-block:64px 60px}nav{margin-top:-54px;padding-inline:10px}.val{margin-left:0}.val button{padding:0 15px;font-size:15px}.rad{grid-template-columns:repeat(2,minmax(0,1fr))}.spel{border-radius:18px}h3{font-size:20px}.text .vilka{display:none}}
 </style>
+<nav class="bredd" aria-label="Välj sorts spel"><div class="val">
+  <button type="button" data-g="" aria-pressed="true">Alla spel</button>
+  <button type="button" data-g="kortspel" aria-pressed="false">Kortspel</button>
+  <button type="button" data-g="bradspel" aria-pressed="false">Brädspel och tärning</button>
+  <button type="button" data-g="sport" aria-pressed="false">Sport och kast</button>
+  <button type="button" data-g="action" aria-pressed="false">Action och annat kul</button>
+</div></nav>
 <main class="bredd">
-<section aria-label="Spel">
+<section id="kortspel" aria-labelledby="r-kortspel">
+<h2 id="r-kortspel">Kortspel</h2>
+<div class="rad">
   <a class="spel" href="https://plump-qcuf.onrender.com" data-vack>
     <div class="bild"><img src="bilder/plump.jpg" alt="Kort på handen vid ett bord med grön matta" width="1280" height="720"></div>
-    <div class="text"><div><h2>Plump</h2><p>Bjud rätt antal stick, annars plumpar du.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Plump</h3><p>Bjud rätt antal stick, annars plumpar du.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Plump…</span>
   </a>
   <a class="spel" href="https://chicagokortspel.onrender.com" data-vack>
     <div class="bild"><img src="bilder/chicago.jpg" alt="Fyra spelare runt ett kortbord i ett ombonat rum" width="1280" height="720"></div>
-    <div class="text"><div><h2>Chicago</h2><p>Byt till bästa handen och våga ropa Chicago.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Chicago</h3><p>Byt till bästa handen och våga ropa Chicago.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Chicago…</span>
   </a>
   <a class="spel" href="https://skitgubbe.onrender.com" data-vack>
     <div class="bild"><img src="bilder/vandtia.jpg" alt="Kortbordet uppifrån med högen i mitten" width="1280" height="720"></div>
-    <div class="text"><div><h2>Vändtia</h2><p>Kallas också Skitgubbe. Bli av med alla kort först.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Vändtia</h3><p>Kallas också Skitgubbe. Bli av med alla kort först.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Vändtia…</span>
   </a>
   <a class="spel" href="https://finnsisjon.onrender.com" data-vack>
     <div class="bild"><img src="bilder/finnsisjon.jpg" alt="Tre spelare runt en sjö av kort på bordet" width="1280" height="720"></div>
-    <div class="text"><div><h2>Finns i sjön</h2><p>Fråga efter kort, fiska i sjön och samla flest fyrtal.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Finns i sjön</h3><p>Fråga efter kort, fiska i sjön och samla flest fyrtal.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Finns i sjön…</span>
-  </a>
-  <a class="spel" href="https://schackspel.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/schack.jpg" alt="Ett schackbräde i marmor med en motspelare mitt emot" width="1280" height="720"></div>
-    <div class="text"><div><h2>Schack</h2><p>Tänk ut nästa drag och sätt motståndaren i matt.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Schack…</span>
-  </a>
-  <a class="spel" href="https://sankaskepp.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/sankaskepp.jpg" alt="Två spelplaner med krigsskepp på ett bord" width="1280" height="720"></div>
-    <div class="text"><div><h2>Sänka skepp</h2><p>Göm din flotta och hitta motståndarens först.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Sänka skepp…</span>
-  </a>
-  <a class="spel" href="https://masterklubben.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/mastarklubben.jpg" alt="Spelarkort med fotbollsspelare" width="1280" height="720"></div>
-    <div class="text"><div><h2>Mästarklubben</h2><p>Drafta ditt lag, träna spelarna och vinn ligan.</p><p class="vilka">Upp till sex managers och bottar</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Mästarklubben…</span>
-  </a>
-  <a class="spel" href="https://trampolinjump.onrender.com">
-    <div class="bild"><img src="bilder/volt.jpg" alt="En kille gör en volt över en trampolin framför en röd stuga" width="1280" height="720"></div>
-    <div class="text"><div><h2>Volt!</h2><p>Studsa högt, snurra volter och landa på fötterna.</p><p class="vilka">En spelare, trampolinspel</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Volt…</span>
-  </a>
-  <a class="spel" href="https://lagerspel.onrender.com">
-    <div class="bild"><img src="bilder/lagerspelet.jpg" alt="Plocktruck med vagn i en lagerhall" width="1280" height="720"></div>
-    <div class="text"><div><h2>Lagerspelet</h2><p>Kör plocktruck, plocka rundan och lämna av rätt.</p><p class="vilka">Dator eller liggande mobil</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Lagerspelet…</span>
-  </a>
-  <a class="spel" href="https://multiskolan.onrender.com">
-    <div class="bild"><img src="bilder/multiskolan.jpg" alt="En figur och en kanin framför ett stort randigt ägg" width="1280" height="720"></div>
-    <div class="text"><div><h2>Multiskolan</h2><p>Skapa en gubbe, träna bokstäver och jaga ägg.</p><p class="vilka">För barn, funkar på platta</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Multiskolan…</span>
-  </a>
-  <a class="spel" href="https://yatzy-59fi.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/yatzy.jpg" alt="Tärningar på ett grönt bord med spelare runt om" width="1280" height="720"></div>
-    <div class="text"><div><h2>Yatzy</h2><p>Slå fem tärningar och fyll protokollet.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Yatzy…</span>
   </a>
   <a class="spel" href="https://bridge-mx9c.onrender.com" data-vack>
     <div class="bild"><img src="bilder/bridge.jpg" alt="Bridgespelare med kort på handen runt ett grönt bord" width="960" height="720"></div>
-    <div class="text"><div><h2>Bridge</h2><p>Bjud med din partner och spela hem kontraktet.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Bridge</h3><p>Bjud med din partner och spela hem kontraktet.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Bridge…</span>
   </a>
   <a class="spel" href="https://es-makker-whist.onrender.com" data-vack>
     <div class="bild"><img src="bilder/whist.jpg" alt="Whistspelare vid bordet och jokrar på handen" width="960" height="720"></div>
-    <div class="text"><div><h2>Es-makker whist</h2><p>Ropa ett ess och hitta din hemliga makker.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Es-makker whist</h3><p>Ropa ett ess och hitta din hemliga makker.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Es-makker whist…</span>
   </a>
-  <a class="spel" href="https://minigolf-obee.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/minigolf.jpg" alt="Minigolfbana genom en röd väderkvarn" width="960" height="720"></div>
-    <div class="text"><div><h2>Minigolf</h2><p>Putta bollen i hål på så få slag som möjligt.</p><p class="vilka">Själv, mot datorn eller polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Minigolf…</span>
-  </a>
-  <a class="spel" href="https://dressmeup-ri50.onrender.com" data-vack>
-    <div class="bild"><img src="bilder/dressmeup.jpg" alt="Modell i rosa balklänning och tiara på catwalken" width="960" height="720"></div>
-    <div class="text"><div><h2>Dress me up</h2><p>Klä dig efter temat, gå catwalken och få röster.</p><p class="vilka">Mot datorn eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Dress me up…</span>
+</div>
+</section>
+<section id="bradspel" aria-labelledby="r-bradspel">
+<h2 id="r-bradspel">Brädspel och tärning</h2>
+<div class="rad">
+  <a class="spel" href="https://schackspel.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/schack.jpg" alt="Ett schackbräde i marmor med en motspelare mitt emot" width="1280" height="720"></div>
+    <div class="text"><div><h3>Schack</h3><p>Tänk ut nästa drag och sätt motståndaren i matt.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Schack…</span>
   </a>
   <a class="spel" href="https://othello-fq09.onrender.com" data-vack>
     <div class="bild"><img src="bilder/othello.jpg" alt="Othellobräde med svarta och vita brickor" width="960" height="720"></div>
-    <div class="text"><div><h2>Othello</h2><p>Vänd motståndarens brickor och ta över brädet.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Othello</h3><p>Vänd motståndarens brickor och ta över brädet.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Othello…</span>
   </a>
+  <a class="spel" href="https://sankaskepp.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/sankaskepp.jpg" alt="Två spelplaner med krigsskepp på ett bord" width="1280" height="720"></div>
+    <div class="text"><div><h3>Sänka skepp</h3><p>Göm din flotta och hitta motståndarens först.</p><p class="vilka">Mot datorn eller en polare online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Sänka skepp…</span>
+  </a>
+  <a class="spel" href="https://yatzy-59fi.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/yatzy.jpg" alt="Tärningar på ett grönt bord med spelare runt om" width="1280" height="720"></div>
+    <div class="text"><div><h3>Yatzy</h3><p>Slå fem tärningar och fyll protokollet.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Yatzy…</span>
+  </a>
+  <a class="spel" href="https://masterklubben.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/mastarklubben.jpg" alt="Spelarkort med fotbollsspelare" width="1280" height="720"></div>
+    <div class="text"><div><h3>Mästarklubben</h3><p>Drafta ditt lag, träna spelarna och vinn ligan.</p><p class="vilka">Upp till sex managers och bottar</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Mästarklubben…</span>
+  </a>
+</div>
+</section>
+<section id="sport" aria-labelledby="r-sport">
+<h2 id="r-sport">Sport och kast</h2>
+<div class="rad">
   <a class="spel" href="https://dart-v60v.onrender.com" data-vack>
     <div class="bild"><img src="bilder/dart.jpg" alt="En man siktar med en pil mot darttavlan" width="960" height="720"></div>
-    <div class="text"><div><h2>Dart</h2><p>Sikta, kasta och räkna ner till noll först.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Dart</h3><p>Sikta, kasta och räkna ner till noll först.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Dart…</span>
+  </a>
+  <a class="spel" href="https://minigolf-obee.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/minigolf.jpg" alt="Minigolfbana genom en röd väderkvarn" width="960" height="720"></div>
+    <div class="text"><div><h3>Minigolf</h3><p>Putta bollen i hål på så få slag som möjligt.</p><p class="vilka">Själv, mot datorn eller polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Minigolf…</span>
+  </a>
+  <a class="spel" href="https://cornhole-2lrt.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/beanbag.jpg" alt="Påsar på en lutande träbräda med hål, framför en röd stuga" width="960" height="720"></div>
+    <div class="text"><div><h3>Beanbag</h3><p>Kasta påsarna på brädan och pricka hålet.</p><p class="vilka">Mot bottar eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Beanbag…</span>
   </a>
   <a class="spel snart" data-url="https://golf-tour.onrender.com">
     <div class="bild"><img src="bilder/snart7.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
-    <div class="text"><div><h2>Golf Tour</h2><p>Slå ut från tee och ta dig runt banan på få slag.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Golf Tour</h3><p>Slå ut från tee och ta dig runt banan på få slag.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Golf Tour…</span>
-  </a>
-  <a class="spel snart" data-url="https://cornhole-2lrt.onrender.com">
-    <div class="bild"><img src="bilder/snart8.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
-    <div class="text"><div><h2>Cornhole</h2><p>Kasta påsarna på brädan och pricka hålet.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar Cornhole…</span>
   </a>
   <a class="spel snart" data-url="https://kubb.onrender.com">
     <div class="bild"><img src="bilder/snart9.jpg" alt="" width="960" height="540"><span class="marke">Kommer snart</span></div>
-    <div class="text"><div><h2>Kubb</h2><p>Fäll motståndarens kubbar och ta kungen sist.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>Kubb</h3><p>Fäll motståndarens kubbar och ta kungen sist.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar Kubb…</span>
   </a>
+</div>
+</section>
+<section id="action" aria-labelledby="r-action">
+<h2 id="r-action">Action och annat kul</h2>
+<div class="rad">
   <a class="spel snart smygtitt" data-url="https://zonzpvp.onrender.com">
     <div class="bild"><img src="bilder/zonzpvp.jpg" alt="Spelaren siktar med ett gevär mot en motståndare på en lastgård" width="960" height="720"><span class="marke">Kommer snart</span></div>
-    <div class="text"><div><h2>ZonZ PvP</h2><p>Skjutspel online där du möter andra spelare.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <div class="text"><div><h3>ZonZ PvP</h3><p>Skjutspel online där du möter andra spelare.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
     <span class="startar">Startar ZonZ PvP…</span>
   </a>
+  <a class="spel" href="https://trampolinjump.onrender.com">
+    <div class="bild"><img src="bilder/volt.jpg" alt="En kille gör en volt över en trampolin framför en röd stuga" width="1280" height="720"></div>
+    <div class="text"><div><h3>Volt!</h3><p>Studsa högt, snurra volter och landa på fötterna.</p><p class="vilka">En spelare, trampolinspel</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Volt…</span>
+  </a>
+  <a class="spel" href="https://lagerspel.onrender.com">
+    <div class="bild"><img src="bilder/lagerspelet.jpg" alt="Plocktruck med vagn i en lagerhall" width="1280" height="720"></div>
+    <div class="text"><div><h3>Lagerspelet</h3><p>Kör plocktruck, plocka rundan och lämna av rätt.</p><p class="vilka">Dator eller liggande mobil</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Lagerspelet…</span>
+  </a>
+  <a class="spel" href="https://dressmeup-ri50.onrender.com" data-vack>
+    <div class="bild"><img src="bilder/dressmeup.jpg" alt="Modell i rosa balklänning och tiara på catwalken" width="960" height="720"></div>
+    <div class="text"><div><h3>Dress me up</h3><p>Klä dig efter temat, gå catwalken och få röster.</p><p class="vilka">Mot datorn eller med polarna online</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Dress me up…</span>
+  </a>
+  <a class="spel" href="https://multiskolan.onrender.com">
+    <div class="bild"><img src="bilder/multiskolan.jpg" alt="En figur och en kanin framför ett stort randigt ägg" width="1280" height="720"></div>
+    <div class="text"><div><h3>Multiskolan</h3><p>Skapa en gubbe, träna bokstäver och jaga ägg.</p><p class="vilka">För barn, funkar på platta</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar Multiskolan…</span>
+  </a>
+</div>
 </section>
 </main>
 
@@ -201,6 +235,22 @@ footer p{max-width:62ch}footer b{color:var(--paper)}
     };
     kolla();
   });
+  // Välj sorts spel
+  const knappar=document.querySelectorAll('.val button'),grupper=document.querySelectorAll('main section');
+  const visa=g=>{
+    if(g&&![...grupper].some(x=>x.id===g))g='';
+    knappar.forEach(k=>k.setAttribute('aria-pressed',k.dataset.g===g));
+    grupper.forEach(x=>x.hidden=!!g&&x.id!==g);
+  };
+  knappar.forEach(k=>k.addEventListener('click',()=>{
+    visa(k.dataset.g);
+    try{history.replaceState(null,'',k.dataset.g?'#'+k.dataset.g:location.pathname+location.search)}catch(e){}
+    const topp=document.querySelector('.rum').offsetHeight-58;
+    if(scrollY>topp)scrollTo(0,topp);
+    k.scrollIntoView({block:'nearest',inline:'center'});
+  }));
+  addEventListener('hashchange',()=>visa(location.hash.slice(1)));
+  visa(location.hash.slice(1));
   const inbaddad=self!==top;
   alla.forEach(a=>a.addEventListener('click',e=>{if(!(!a.href||inbaddad||e.ctrlKey||e.metaKey||e.shiftKey))a.classList.add('laddar')}));
   addEventListener('pageshow',()=>alla.forEach(a=>a.classList.remove('laddar')));
