@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wolt’s gamingstuga</title>
-<meta name="claude:search" content="En startsida på svenska där man väljer spel. Spelen är grupperade i kortspel, brädspel, sport och action, med knappar som filtrerar. Bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Sänka skepp, Mästarklubben, Volt!, Lagerspelet, Multiskolan, Yatzy, Bridge, Es-makker whist, Minigolf, Dress me up, Othello, Dart och Beanbag. Golf Tour, Kubb och ZonZ PvP är på väg. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
+<meta name="claude:search" content="En startsida på svenska där man väljer spel. Spelen är grupperade i PVP, kortspel, brädspel, sport och action, med knappar som filtrerar. Bilder leder till Plump, Chicago, Vändtia, Finns i sjön, Schack, Sänka skepp, Mästarklubben, Volt!, Lagerspelet, Multiskolan, Yatzy, Bridge, Es-makker whist, Minigolf, Dress me up, Othello, Dart och Beanbag. Golf Tour, Kubb och ZonZ PvP är på väg. Varm stugkänsla med ett ombonat spelrum en vinterkväll. Spelhubb, spelmeny, launcher.">
 <meta name="description" content="Kom in i värmen och välj ett spel.">
 <meta name="theme-color" content="#10201a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c4a36'/%3E%3Cpath d='M16 6l11 9.5h-3V26H8V15.500H5z' fill='%23f6c777'/%3E%3Crect x='13' y='17' width='6' height='9' fill='%231c4a36'/%3E%3C/svg%3E">
@@ -75,12 +75,24 @@ h3{margin:0;font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;l
 </style>
 <nav class="bredd" aria-label="Välj sorts spel"><div class="val">
   <button type="button" data-g="" aria-pressed="true">Alla spel</button>
+  <button type="button" data-g="pvp" aria-pressed="false">PVP</button>
   <button type="button" data-g="kortspel" aria-pressed="false">Kortspel</button>
   <button type="button" data-g="bradspel" aria-pressed="false">Brädspel och tärning</button>
   <button type="button" data-g="sport" aria-pressed="false">Sport och kast</button>
   <button type="button" data-g="action" aria-pressed="false">Action och annat kul</button>
 </div></nav>
 <main class="bredd">
+<!-- PVP ska alltid ligga högst upp -->
+<section id="pvp" aria-labelledby="r-pvp">
+<h2 id="r-pvp">PVP</h2>
+<div class="rad">
+  <a class="spel snart smygtitt" data-url="https://zonzpvp.onrender.com">
+    <div class="bild"><img src="bilder/zonzpvp.jpg" alt="Spelaren siktar med ett gevär mot en motståndare på en lastgård" width="960" height="720"><span class="marke">Kommer snart</span></div>
+    <div class="text"><div><h3>ZonZ PvP</h3><p>Skjutspel online där du möter andra spelare.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
+    <span class="startar">Startar ZonZ PvP…</span>
+  </a>
+</div>
+</section>
 <section id="kortspel" aria-labelledby="r-kortspel">
 <h2 id="r-kortspel">Kortspel</h2>
 <div class="rad">
@@ -179,11 +191,6 @@ h3{margin:0;font-size:clamp(17px,1.95vw,30px);font-weight:700;line-height:1.05;l
 <section id="action" aria-labelledby="r-action">
 <h2 id="r-action">Action och annat kul</h2>
 <div class="rad">
-  <a class="spel snart smygtitt" data-url="https://zonzpvp.onrender.com">
-    <div class="bild"><img src="bilder/zonzpvp.jpg" alt="Spelaren siktar med ett gevär mot en motståndare på en lastgård" width="960" height="720"><span class="marke">Kommer snart</span></div>
-    <div class="text"><div><h3>ZonZ PvP</h3><p>Skjutspel online där du möter andra spelare.</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
-    <span class="startar">Startar ZonZ PvP…</span>
-  </a>
   <a class="spel" href="https://trampolinjump.onrender.com">
     <div class="bild"><img src="bilder/volt.jpg" alt="En kille gör en volt över en trampolin framför en röd stuga" width="1280" height="720"></div>
     <div class="text"><div><h3>Volt!</h3><p>Studsa högt, snurra volter och landa på fötterna.</p><p class="vilka">En spelare, trampolinspel</p></div><span class="knapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.200v15.600a1.200 1.200 0 0 0 1.800 1l13-7.800a1.200 1.200 0 0 0 0-2l-13-7.800a1.200 1.200 0 0 0-1.800 1z"/></svg></span></div>
